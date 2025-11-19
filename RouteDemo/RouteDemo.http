@@ -1,0 +1,6 @@
+@RouteDemo_HostAddress = http://localhost:5199
+
+GET {{RouteDemo_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
