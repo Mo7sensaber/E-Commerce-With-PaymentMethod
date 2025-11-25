@@ -14,13 +14,14 @@ namespace Domain.Model.OederModule
         {
             
         }
-        public Order(string userEmail, OrderAddresses address, DelevaryMethod delevaryMethod, ICollection<OrderItem> orderItems, decimal subtotal)
+        public Order(string userEmail, OrderAddresses address, DelevaryMethod delevaryMethod, ICollection<OrderItem> orderItems, decimal subtotal, string paymentIntentId)
         {
             BuyerEmail = userEmail;
             shipToAddress = address;
             DelivaryMethod = delevaryMethod;
             Items = orderItems;
             Subtotal = subtotal;
+            PaymentIntentId = paymentIntentId;
         }
 
         public string BuyerEmail { get; set; } = default!;
@@ -32,5 +33,6 @@ namespace Domain.Model.OederModule
         public OrderStatus Status { get; set; }
         public int DelivaryMethodId { get; set; }
         public decimal Total() => Subtotal + DelivaryMethod.Cost;
+        public string PaymentIntentId { get; set; } 
     }
 }

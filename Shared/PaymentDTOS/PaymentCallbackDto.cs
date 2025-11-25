@@ -6,9 +6,9 @@ using System.Threading.Tasks;
 
 namespace Shared.PaymentDTOS
 {
-    public class WebhookResultDto
+    public class PaymentCallbackDto
     {
-        public bool Handled { get; set; }
-        public string Message { get; set; } = string.Empty;
+        public string hmac { get; set; }
+        public string obj { get; set; }
     }
 }

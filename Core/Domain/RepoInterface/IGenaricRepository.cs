@@ -19,6 +19,8 @@ namespace Domain.RepoInterface
         Task<TEntity?> GetByIdSpecAsync(Specification<TEntity, TKey> specification);
         Task<int> TotalCount(Specification<TEntity, TKey> specification);
         Task<IEnumerable<TEntity>> FindAsync(Expression<Func<TEntity, bool>> predicate);
+        Task UpdateAsync(TEntity entity);
+        Task<int> SaveChangesAsync();
 
     }
 }

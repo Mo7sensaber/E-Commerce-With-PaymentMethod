@@ -52,6 +52,8 @@ namespace RouteDemo
                     builder.AllowAnyOrigin();
                 });
             });
+            builder.Services.AddHttpClient();
+
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen(option =>
@@ -101,18 +103,27 @@ namespace RouteDemo
             builder.Services.AddScoped<IBascketRepository, BascketRepository>();
             builder.Services.AddScoped<IProductService, ProductService>();
             builder.Services.AddScoped<ICashService, CashService>();
-            builder.Services.AddScoped<ICashRepository, CashRepository>();
-            builder.Services.AddScoped<Func<IProductService>>(provider =>
-            () => provider.GetRequiredService<IProductService>());
-            builder.Services.AddScoped<Func<IBascketService>>(provider =>
-            () => provider.GetRequiredService<IBascketService>());
+            builder.Services.AddScoped<IPaymentService, PaymentService>();
             builder.Services.AddScoped<IBascketService, BascketService>();
             builder.Services.AddScoped<IAuthentecationService, AuthentacationService>();
+            builder.Services.AddScoped<ICashRepository, CashRepository>();
             builder.Services.AddScoped<IOrederService, OrderService>();
-            builder.Services.AddScoped<Func<IOrederService>>(provider =>
-            () => provider.GetRequiredService<IOrederService>());
+
+            builder.Services.AddScoped<Func<IProductService>>(provider =>
+                () => provider.GetRequiredService<IProductService>());
+
+            builder.Services.AddScoped<Func<IBascketService>>(provider =>
+                () => provider.GetRequiredService<IBascketService>());
+
             builder.Services.AddScoped<Func<IAuthentecationService>>(provider =>
-            () => provider.GetRequiredService<IAuthentecationService>());
+                () => provider.GetRequiredService<IAuthentecationService>());
+
+            builder.Services.AddScoped<Func<IOrederService>>(provider =>
+                () => provider.GetRequiredService<IOrederService>());
+
+            builder.Services.AddScoped<Func<IPaymentService>>(provider =>
+                () => provider.GetRequiredService<IPaymentService>());
+
 
             // التسجيل الصريح للـ Resolver لحل مشكلة حقن التبعية (DI)
             builder.Services.AddScoped<OrderPictureUrlResolver>();

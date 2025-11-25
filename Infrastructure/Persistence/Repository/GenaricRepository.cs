@@ -66,6 +66,16 @@ namespace Persistence.Repository
                         .Where(predicate)
                         .ToListAsync();
         }
+        public async Task UpdateAsync(TEntity entity)
+        {
+            context.Set<TEntity>().Update(entity);
+            await context.SaveChangesAsync();
+        }
+
+        public async Task<int> SaveChangesAsync()
+        {
+            return await context.SaveChangesAsync();
+        }
 
     }
 }

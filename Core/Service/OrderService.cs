@@ -37,6 +37,15 @@ namespace Service
             {
                 throw new BascketNotFound(createOrder.BasketId);
             }
+             ArgumentNullException.ThrowIfNull(baskets.PaymentIntentId);
+            var existingOrderSpec = new OrderPaymentIdSpec(baskets.PaymentIntentId);
+            var orderRepo = unit.Repository<Order, Guid>();
+            var existingOrder = await orderRepo.GetByIdSpecAsync(existingOrderSpec);
+            if (existingOrder != null)
+            {
+                orderRepo.Delete(existingOrder);
+                await unit.SaveChangesAsync();
+            }
             var orderItems = new List<OrderItem>();
             var products = unit.Repository<Product, int>();
             foreach (var item in baskets.Items)
@@ -64,8 +73,8 @@ namespace Service
                 throw new DelevaryMethodNotFound(createOrder.DeliveryMethodId);
             }
             var subtotal = orderItems.Sum(i => i.Price * i.Quantity);
-            var order = new Order(Email, orderAddress, delivaryMethod, orderItems, subtotal);
-            await unit.Repository<Order, Guid>().AddAsync(order);
+            var order = new Order(Email, orderAddress, delivaryMethod, orderItems, subtotal,baskets.PaymentIntentId);
+            await orderRepo.AddAsync(order);
             await unit.SaveChangesAsync();
             return mapper.Map<Order, OrderToReturnDto>(order);
         }

@@ -11,10 +11,8 @@ namespace Persistence.Context
 {
     public class StoreDBContext : DbContext
     {
-        public StoreDBContext(DbContextOptions<StoreDBContext> options): base(options) 
-        {
-            
-        }
+
+        public StoreDBContext(DbContextOptions<StoreDBContext> options) : base(options) { }
         public DbSet<Product> products { get; set; }
         public DbSet<ProductType> types { get; set; }
         public DbSet<ProductBrand> brands { get; set; }

@@ -22,7 +22,7 @@ namespace Presentation.Controller
         {
             this.manager = manager;
         }
-        [HttpPost("CreateOrder")]
+        [HttpPost]
         public async Task<ActionResult<OrderToReturnDto>> CreateOrder(OrderToCreateDto createOrder)
         {
             var Email = User.FindFirstValue(ClaimTypes.Email);
@@ -40,23 +40,23 @@ namespace Presentation.Controller
             var methods= await manager.orederService.GetAllDeliveryMethods();
             return Ok(methods);
         }
-        [HttpGet("GetAllOrdersForUser")]
+        [HttpGet]
         public async Task<ActionResult<IEnumerable<OrderToReturnDto>>> GetAllOrdersUser()
         {
-            var Email =User.FindFirstValue(ClaimTypes.Email) ;
-            if (Email == null)
-            {
-                return Unauthorized();
-            }
-            var orders = await manager.orederService.GetAllOrder(Email);
+            var email = User.FindFirstValue(ClaimTypes.Email);
+            if (email == null) return Unauthorized();
+
+            var orders = await manager.orederService.GetAllOrder(email);
             return Ok(orders);
         }
-        [HttpGet("GetOrderById/{id:guid}")]
+
+        [HttpGet("{id:guid}")]
         public async Task<ActionResult<OrderToReturnDto>> GetOrderById(Guid id)
         {
-            var order =await manager.orederService.GetOrderById(id);
+            var order = await manager.orederService.GetOrderById(id);
             return Ok(order);
         }
+
 
     }
 }

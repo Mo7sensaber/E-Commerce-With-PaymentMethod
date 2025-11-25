@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 namespace Service
 {
     public class ServiceManagerWithFactoryDelegate(Func<IProductService> ProductFac,Func<IBascketService> BasketFac,
-        Func<IAuthentecationService> AuthentecationFac,Func<IOrederService> OrderFac) : IServiceManager
+        Func<IAuthentecationService> AuthentecationFac,Func<IOrederService> OrderFac, Func<IPaymentService> PayFunc) : IServiceManager
     {
         public IProductService ProductService => ProductFac.Invoke();
 
@@ -18,5 +18,7 @@ namespace Service
         public IAuthentecationService authentecationService => AuthentecationFac.Invoke();
 
         public IOrederService orederService => OrderFac.Invoke();
+
+        public IPaymentService PaymentService => PayFunc.Invoke();
     }
 }

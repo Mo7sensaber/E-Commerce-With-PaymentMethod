@@ -14,5 +14,7 @@ namespace ServiceAbastraction
         IBascketService BracketService { get; }
         IAuthentecationService authentecationService { get; }
         IOrederService orederService { get; }
+        IPaymentService PaymentService { get; }
+
     }
 }
